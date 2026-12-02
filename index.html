@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORT.AI — Подготовка к ОРТ в Кыргызстане</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #10b981;
+            --danger: #ef4444;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: var(--card);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            background: var(--primary);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lang-btn {
+            border: 1px solid #cbd5e1;
+            background: transparent;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .lang-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1100px;
+            margin: 2.5rem auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #dbeafe;
+            color: var(--primary-dark);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 1.1rem;
+            max-width: 650px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.2rem;
+            max-width: 900px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .stat-card {
+            background: var(--card);
+            padding: 1.2rem;
+            border-radius: 14px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .stat-num {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        /* Quiz Container */
+        .app-container {
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            padding: 0 20px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 160px;
+            padding: 12px;
+            background: var(--card);
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .tab-btn.active {
+            border-color: var(--primary);
+            background: #eff6ff;
+            color: var(--primary-dark);
+        }
+
+        .quiz-card {
+            background: var(--card);
+            border-radius: 18px;
+            padding: 2rem;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.08);
+            border: 1px solid #e2e8f0;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 33%;
+            transition: width 0.3s ease;
+        }
+
+        .question-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .question-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            white-space: pre-line;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            text-align: left;
+            padding: 14px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            background: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #f8fafc;
+        }
+
+        .option-btn.correct {
+            border-color: var(--secondary);
+            background: #ecfdf5;
+            color: #065f46;
+            font-weight: 600;
+        }
+
+        .option-btn.wrong {
+            border-color: var(--danger);
+            background: #fef2f2;
+            color: #991b1b;
+        }
+
+        /* AI Explanation Box */
+        .ai-box {
+            margin-top: 1.5rem;
+            padding: 1.2rem;
+            background: #f1f5f9;
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+            display: none;
+        }
+
+        .ai-title {
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .next-btn {
+            margin-top: 1.5rem;
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: none;
+        }
+
+        .next-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Freemium Banner */
+        .pricing-banner {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: white;
+            padding: 2rem;
+            border-radius: 18px;
+            margin-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .cta-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">ORT.AI <span>MVP</span></div>
+    <div class="lang-switch">
+        <button class="lang-btn active" onclick="setLang('ru')">Русский</button>
+        <button class="lang-btn" onclick="setLang('kg')">Кыргызча</button>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="badge" id="hero-badge">EdTech Стартап • Кыргызстан</div>
+    <h1 id="hero-title">Подготовься к ОРТ на 200+ баллов с ИИ-репетитором</h1>
+    <p class="subtitle" id="hero-sub">Интерактивные тесты по стандартам ЦООМО, мгновенный разбор ошибок и персональный план подготовки для школьников из любого региона КР.</p>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-num">215+</div>
+            <div id="stat-1">Средний балл топ-учеников</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num">24/7</div>
+            <div id="stat-2">ИИ-разбор сложных задач</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num">490 сом</div>
+            <div id="stat-3">Полный доступ в месяц (дешевле 1 урока)</div>
+        </div>
+    </div>
+</section>
+
+<main class="app-container">
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchSubject('math', this)" id="tab-math">📐 Математика (Часть 1)</button>
+        <button class="tab-btn" onclick="switchSubject('analogies', this)" id="tab-analogies">🧠 Аналогии и дополнения</button>
+    </div>
+
+    <div class="quiz-card">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress"></div>
+        </div>
+        <div class="question-meta">
+            <span id="q-counter">Вопрос 1 из 3</span>
+            <span id="score-counter">Баллы: 0</span>
+        </div>
+        <div class="question-text" id="question-text">Загрузка вопроса...</div>
+        <div class="options" id="options-container"></div>
+
+        <div class="ai-box" id="ai-box">
+            <div class="ai-title">🤖 ИИ-Тьютор объясняет:</div>
+            <div id="ai-explanation"></div>
+        </div>
+
+        <button class="next-btn" id="next-btn" onclick="nextQuestion()">Следующий вопрос →</button>
+    </div>
+
+    <div class="pricing-banner">
+        <div>
+            <h3 id="banner-title">Хочешь пройти полный пробный ОРТ на 140 вопросов?</h3>
+            <p id="banner-sub">Получи прогноз балла для поступления на грант в КТУ «Манас», АУЦА или КГМА.</p>
+        </div>
+        <button class="cta-btn" onclick="alert('Демо-версия для презентации проекта! В полной версии здесь открывается оплата через MBank / О!Деньги / Элкарт.')">Открыть PRO за 490 сом</button>
+    </div>
+</main>
+
+<script>
+    let currentLang = 'ru';
+    let currentSubject = 'math';
+    let currentQIndex = 0;
+    let score = 0;
+
+    const uiText = {
+        ru: {
+            badge: "EdTech Стартап • Кыргызстан",
+            title: "Подготовься к ОРТ на 200+ баллов с ИИ-репетитором",
+            sub: "Интерактивные тесты по стандартам ЦООМО, мгновенный разбор ошибок и персональный план подготовки для школьников из любого региона КР.",
+            stat1: "Целевой балл на «Золотой сертификат»",
+            stat2: "ИИ-разбор сложных задач",
+            stat3: "Подписка в месяц (в 10 раз дешевле курсов)",
+            tabMath: "📐 Математика (Сравнение величин)",
+            tabAnalogies: "🧠 Аналогии и логика",
+            next: "Следующий вопрос →",
+            finish: "Пройти заново ↻",
+            bannerTitle: "Пробный ОРТ с аналитикой слабых тем",
+            bannerSub: "Узнай свои шансы на бюджет в вузы Бишкека."
+        },
+        kg: {
+            badge: "EdTech Стартап • Кыргызстан",
+            title: "ЖИ-репетитор менен ЖРТга 200+ баллга даярдан",
+            sub: "ББжОБ стандарттары боюнча интерактивдүү тесттер, каталарды заматта талдоо жана Кыргызстандын бардык аймактарындагы окуучулар үчүн жеке план.",
+            stat1: "«Алтын сертификат» үчүн максаттуу балл",
+            stat2: "Татаал эсептерди ЖИ-талдоо",
+            stat3: "Айлык жазылуу (курстардан 10 эсе арзан)",
+            tabMath: "📐 Математика (Чоңдуктарды салыштыруу)",
+            tabAnalogies: "🧠 Окшоштуктар жана логика",
+            next: "Кийинки суроо →",
+            finish: "Кайра баштоо ↻",
+            bannerTitle: "Алсыз темаларды аныктоочу сыноо ЖРТ",
+            bannerSub: "Бишкектеги ЖОЖдорго бюджетке өтүү мүмкүнчүлүгүңдү бил."
+        }
+    };
+
+    const quizData = {
+        math: {
+            ru: [
+                {
+                    q: "Сравните две величины (формат ОРТ):\nКолонка А: 25% от 80\nКолонка Б: 80% от 25",
+                    options: [
+                        "А) Величина в колонке А больше",
+                        "Б) Величина в колонке Б больше",
+                        "В) Обе величины равны",
+                        "Г) Невозможно определить по имеющимся данным"
+                    ],
+                    correct: 2,
+                    explanation: "Вспомним правило процентов: x% от y всегда равно y% от x. Проверим: 0,25 × 80 = 20 и 0,80 × 25 = 20. Обе величины равны 20."
+                },
+                {
+                    q: "Если 3x + 5 = 20, то чему равно значение выражения 6x - 4?",
+                    options: ["А) 26", "Б) 30", "В) 22", "Г) 16"],
+                    correct: 0,
+                    explanation: "Лайфхак для ОРТ: не обязательно искать x! Заметим, что 6x в два раза больше 3x. Из первого уравнения 3x = 15, значит 6x = 30. Подставляем: 30 - 4 = 26."
+                },
+                {
+                    q: "В классе 30 учеников. Отношение числа девочек к числу мальчиков равно 3 : 2. Сколько девочек в классе?",
+                    options: ["А) 12", "Б) 15", "В) 18", "Г) 20"],
+                    correct: 2,
+                    explanation: "Всего частей: 3 + 2 = 5 частей. На 1 часть приходится 30 / 5 = 6 учеников. Девочек 3 части: 3 × 6 = 18."
+                }
+            ],
+            kg: [
+                {
+                    q: "Эки чоңдукту салыштырыңыз (ЖРТ форматы):\nА тилкеси: 80дин 25%ы\nБ тилкеси: 25тин 80%ы",
+                    options: [
+                        "А) А тилкесиндеги чоңдук чоңураак",
+                        "Б) Б тилкесиндеги чоңдук чоңураак",
+                        "В) Эки чоңдук барабар",
+                        "Г) Берилген маалыматтар жетишсиз"
+                    ],
+                    correct: 2,
+                    explanation: "Пайыз эрежеси: y санынын x%ы ар дайым x санынын y%ына барабар. Текшерели: 0,25 × 80 = 20 жана 0,80 × 25 = 20. Экөө тең 20га барабар."
+                },
+                {
+                    q: "Эгерде 3x + 5 = 20 болсо, 6x - 4 туюнтмасынын мааниси канчага барабар?",
+                    options: ["А) 26", "Б) 30", "В) 22", "Г) 16"],
+                    correct: 0,
+                    explanation: "ЖРТ лайфхагы: x ти табуунун кажети жок! 6x саны 3x тен эки эсе чоң. Биринчи теңдемеден 3x = 15, демек 6x = 30. Ордуна коёбуз: 30 - 4 = 26."
+                },
+                {
+                    q: "Класста 30 окуучу бар. Кыздардын санынын балдардын санына болгон катышы 3 : 2. Класста канча кыз бар?",
+                    options: ["А) 12", "Б) 15", "В) 18", "Г) 20"],
+                    correct: 2,
+                    explanation: "Бардык бөлүктөр: 3 + 2 = 5 бөлүк. 1 бөлүккө 30 / 5 = 6 окуучу туура келет. Кыздар 3 бөлүк: 3 × 6 = 18."
+                }
+            ]
+        },
+        analogies: {
+            ru: [
+                {
+                    q: "Эталонная пара: ВРАЧ : ЛЕЧЕНИЕ\nВыберите пару с такой же логической связью:",
+                    options: [
+                        "А) Учитель : Школа",
+                        "Б) Судья : Правосудие",
+                        "В) Строитель : Кирпич",
+                        "Г) Писатель : Книга"
+                    ],
+                    correct: 1,
+                    explanation: "Связь: «Профессия : Основная функция/процесс деятельности». Врач осуществляет лечение, а судья осуществляет правосудие. (Школа — это место, кирпич — инструмент, книга — результат)."
+                },
+                {
+                    q: "Эталонная пара: ИСКРА : ПОЖАР",
+                    options: [
+                        "А) Вода : Жажда",
+                        "Б) Семя : Дерево",
+                        "В) Облако : Небо",
+                        "Г) Лед : Холод"
+                    ],
+                    correct: 1,
+                    explanation: "Связь: «Малая первопричина : Крупный результат развития». Из маленькой искры разгорается большой пожар, из маленького семени вырастает большое дерево."
+                },
+                {
+                    q: "Дополните предложение:\nНесмотря на _______ погоду, альпинисты продолжили восхождение на пик Ленина, проявив невероятную _______.",
+                    options: [
+                        "А) солнечную / усталость",
+                        "Б) суровую / стойкость",
+                        "В) теплую / беспечность",
+                        "Г) ветреную / трусость"
+                    ],
+                    correct: 1,
+                    explanation: "Конструкция «Несмотря на...» требует контраста: сложные внешние условия («суровую погоду») преодолеваются положительным качеством («стойкость»)."
+                }
+            ],
+            kg: [
+                {
+                    q: "Эталондук жуп: ДАРЫГЕР : ДАРЫЛОО\nУшундай эле логикалык байланыштагы жупту тандаңыз:",
+                    options: [
+                        "А) Мугалим : Мектеп",
+                        "Б) Сот : Адилеттүүлүк",
+                        "В) Куруучу : Кыш",
+                        "Г) Жазуучу : Китеп"
+                    ],
+                    correct: 1,
+                    explanation: "Байланыш: «Кесип : Негизги иш-аракет/милдет». Дарыгер дарылоону жүргүзөт, ал эми сот адилеттүүлүктү орнотот."
+                },
+                {
+                    q: "Эталондук жуп: УЧКУН : ӨРТ",
+                    options: [
+                        "А) Суу : Чөлдөө",
+                        "Б) Урук : Дарак",
+                        "В) Булут : Асман",
+                        "Г) Муз : Суук"
+                    ],
+                    correct: 1,
+                    explanation: "Байланыш: «Кичинекей баштапкы себеп : Чоң натыйжа». Кичинекей учкундан чоң өрт чыгат, кичинекей уруктан чоң дарак өсүп чыгат."
+                },
+                {
+                    q: "Сүйлөмдү толуктаңыз:\nАба ырайынын _______ карабастан, альпинисттер укмуштуудай _______ көрсөтүп, Ленин чокусуна чыгууну улантышты.",
+                    options: [
+                        "А) ачыктыгына / чарчоо",
+                        "Б) катаалдыгына / туруктуулук",
+                        "В) жылуулугуна / кайдыгерлик",
+                        "Г) шамалдуулугуна / коркоктук"
+                    ],
+                    correct: 1,
+                    explanation: "«Карабастан» деген сөз карама-каршылыкты талап кылат: кыйын шартка («катаалдыгына») карабай эрдик («туруктуулук») көрсөтүштү."
+                }
+            ]
+        }
+    };
+
+    function setLang(lang) {
+        currentLang = lang;
+        document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+
+        const t = uiText[lang];
+        document.getElementById('hero-badge').innerText = t.badge;
+        document.getElementById('hero-title').innerText = t.title;
+        document.getElementById('hero-sub').innerText = t.sub;
+        document.getElementById('stat-1').innerText = t.stat1;
+        document.getElementById('stat-2').innerText = t.stat2;
+        document.getElementById('stat-3').innerText = t.stat3;
+        document.getElementById('tab-math').innerText = t.tabMath;
+        document.getElementById('tab-analogies').innerText = t.tabAnalogies;
+        document.getElementById('banner-title').innerText = t.bannerTitle;
+        document.getElementById('banner-sub').innerText = t.bannerSub;
+
+        loadQuestion();
+    }
+
+    function switchSubject(subj, btn) {
+        currentSubject = subj;
+        currentQIndex = 0;
+        score = 0;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        const questions =
